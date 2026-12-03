@@ -27,9 +27,9 @@
               inputs'.gomod2nix.packages.default
             ];
           };
-          packages.default = inputs.gomod2nix.buildGoApplication {
+          packages.default = inputs'.gomod2nix.legacyPackages.buildGoApplication {
             pname = name;
-            version = self.rev;
+            version = self.shortRev or self.dirtyShortRev;
             src = ./.;
             modules = ./gomod2nix.toml;
           };
