@@ -3,7 +3,8 @@
 
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nix-templates.url = "github:meatcar/nix-templates/release-26.11";
+    nixpkgs.follows = "nix-templates/nixpkgs";
     gomod2nix.url = "github:nix-community/gomod2nix";
     gomod2nix.inputs.nixpkgs.follows = "nixpkgs";
   };
